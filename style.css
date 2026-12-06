@@ -5533,30 +5533,83 @@ font-size: 16px !important;
 
 @media (max-width: 768px) and (pointer: coarse) {
 
-    .home-page .site-header nav.site-nav-secondary {
-        width: calc(100% - 30px);
-        max-width: none;
+    @media (max-width: 768px) and (pointer: coarse) {
 
-        height: 55px;
-
-        padding: 18px 8px 0;
-
-        gap: 5px;
-    }
-
+    /* HOME 모바일에서도 다른 페이지와 같은 일반 탭 디자인 */
     .home-page .site-header nav.site-nav-primary {
-        gap: 4px;
+        gap: 8px;
     }
 
     .home-page .site-header nav.site-nav-primary a {
-        padding: 8px 10px;
-        font-size: 11px;
+        padding: 9px 16px;
+        height: auto;
+        box-sizing: border-box;
+
+        background: #625044 !important;
+        color: #fffaf3 !important;
+
+        border: 1px solid #625044;
+        border-radius: 8px;
+
+        font-family: "Pretendard", "Noto Sans KR", sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.2;
+
+        transform: none;
+        box-shadow: none;
+    }
+
+    /* HOME 전용 탭 아래로 이어지는 갈색 부분 제거 */
+    .home-page .site-header nav.site-nav-primary a::after {
+        display: none;
+    }
+
+    /* 2번째 줄 */
+    .home-page .site-header nav.site-nav-secondary {
+        width: auto;
+        max-width: none;
+        height: auto;
+        margin-top: 14px;
+        padding: 14px 0 0;
+
+        background: none;
+        border: none;
+        border-top: 1px solid rgba(98, 80, 68, 0.3);
+        border-radius: 0;
+        box-shadow: none;
+
+        gap: 8px;
     }
 
     .home-page .site-header nav.site-nav-secondary a {
-        padding: 7px 9px;
-        font-size: 10px;
+        width: auto;
+        height: auto;
+
+        padding: 9px 16px;
+        box-sizing: border-box;
+
+        background: #f7f2e0 !important;
+        color: #625044 !important;
+
+        border: 1px solid #625044;
+        border-radius: 8px;
+
+        font-family: "Pretendard", "Noto Sans KR", sans-serif;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.2;
+
+        transform: none;
+        box-shadow: none;
     }
+
+    /* HOME 2번째 줄의 종이 접힘 장식 제거 */
+    .home-page .site-header nav.site-nav-secondary::before,
+    .home-page .site-header nav.site-nav-secondary::after {
+        display: none;
+    }
+}
 
     .home-page .home-notebook-wrapper {
         width: calc(100% - 30px);
@@ -6219,3 +6272,107 @@ height: 250px;
 }
 
 
+/* ==================================================
+   HOME 모바일 - 공통 헤더 탭과 완전히 동일
+   PC HOME 디자인에는 영향 없음
+================================================== */
+
+@media (max-width: 768px) and (pointer: coarse) {
+
+    /* HOME의 PC 전용 탭 디자인을 모바일에서 제거 */
+    .home-page .site-header nav.site-nav-primary {
+        gap: 8px;
+    }
+
+    .home-page .site-header nav.site-nav-primary a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        width: auto;
+        height: auto;
+
+        margin: 0;
+        padding: 9px 16px;
+
+        box-sizing: border-box;
+
+        background: #625044 !important;
+        color: #fffaf3 !important;
+
+        border: 1px solid #625044 !important;
+        border-radius: 8px;
+
+        font-family: monospace;
+        font-size: 13px;
+        font-weight: normal;
+        line-height: normal;
+
+        position: static;
+        transform: none;
+        box-shadow: none;
+    }
+
+    /* HOME 전용 탭 연결 부분 제거 */
+    .home-page .site-header nav.site-nav-primary a::after {
+        display: none;
+        content: none;
+    }
+
+    /* 두 번째 줄도 공통 헤더와 동일 */
+    .home-page .site-header nav.site-nav-secondary {
+        width: auto;
+        max-width: none;
+
+        height: auto;
+
+        margin: 14px 0 0;
+        padding: 14px 0 0;
+
+        background: transparent !important;
+
+        border: none;
+        border-top: 1px solid rgba(98, 80, 68, 0.3);
+
+        border-radius: 0;
+        box-shadow: none;
+
+        gap: 8px;
+    }
+
+    .home-page .site-header nav.site-nav-secondary a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        width: auto;
+        height: auto;
+
+        margin: 0;
+        padding: 9px 16px;
+
+        box-sizing: border-box;
+
+        background: #f7f2e0 !important;
+        color: #625044 !important;
+
+        border: 1px solid #625044 !important;
+        border-radius: 8px;
+
+        font-family: monospace;
+        font-size: 13px;
+        font-weight: normal;
+        line-height: normal;
+
+        position: static;
+        transform: none;
+        box-shadow: none;
+    }
+
+    /* HOME의 종이 접힘 장식 제거 */
+    .home-page .site-header nav.site-nav-secondary::before,
+    .home-page .site-header nav.site-nav-secondary::after {
+        display: none;
+        content: none;
+    }
+}
