@@ -860,6 +860,7 @@ const dateStart =
                 diary.content || "";
 
             post.appendChild(content);
+
 /* 사진 표시 */
 
 if (
@@ -872,17 +873,39 @@ if (
 
     imageArea.style.display = "flex";
     imageArea.style.flexDirection = "column";
-    imageArea.style.gap = "12px";
+    imageArea.style.alignItems = "center";
+    imageArea.style.gap = "18px";
     imageArea.style.marginTop = "15px";
 
 
-    diary.imageDataUrls.forEach((imageDataUrl) => {
+    diary.imageDataUrls.forEach((imageData) => {
+
+        // 기존 이미지 형식
+        // "이미지 데이터"만 저장되어 있는 경우도 정상 처리
+        const imageUrl =
+            typeof imageData === "string"
+                ? imageData
+                : imageData.url;
+
+        const caption =
+            typeof imageData === "string"
+                ? ""
+                : (imageData.caption || "");
+
+
+        const imageBox =
+            document.createElement("div");
+
+        imageBox.style.width = "100%";
+        imageBox.style.maxWidth = "500px";
+        imageBox.style.textAlign = "center";
+
 
         const img =
             document.createElement("img");
 
         img.src =
-            imageDataUrl;
+            imageUrl;
 
         img.style.width = "100%";
         img.style.maxWidth = "500px";
@@ -890,12 +913,49 @@ if (
         img.style.display = "block";
 
 
-        imageArea.appendChild(img);
+        imageBox.appendChild(img);
+
+
+        if (caption) {
+
+            const captionText =
+                document.createElement("p");
+
+            captionText.textContent =
+                caption;
+
+            captionText.style.margin =
+                "8px 0 0 0";
+
+            captionText.style.color =
+                "#625044";
+
+            captionText.style.fontSize =
+                "13px";
+
+            captionText.style.lineHeight =
+                "1.6";
+
+            captionText.style.textAlign =
+                "center";
+
+            imageBox.appendChild(
+                captionText
+            );
+        }
+
+
+        imageArea.appendChild(
+            imageBox
+        );
 
     });
 
 
-    post.appendChild(imageArea);
+    post.appendChild(
+        imageArea
+    );
+
 
 }
 
@@ -2088,245 +2148,765 @@ commentBox.appendChild(
         // 일기 수정
         // =========================
 
-        function editDiary(
-            diary,
-            post
-        ) {
+        // =========================
+// 일기 수정
+// =========================
 
-            post.innerHTML = "";
+function editDiary(
+    diary,
+    post
+) {
 
-
-            const date =
-                document.createElement("p");
-
-
-            date.className =
-                "date";
+    post.innerHTML = "";
 
 
-            date.textContent =
-                diary.date;
+    const date =
+        document.createElement("p");
+
+    date.className =
+        "date";
+
+    date.textContent =
+        diary.date;
 
 
-            const titleInput =
-                document.createElement("input");
+    const titleInput =
+        document.createElement("input");
+
+    titleInput.type =
+        "text";
+
+    titleInput.value =
+        diary.title;
+
+    titleInput.style.width =
+        "100%";
+
+    titleInput.style.boxSizing =
+        "border-box";
+
+    titleInput.style.padding =
+        "10px";
+
+    titleInput.style.marginBottom =
+        "15px";
+
+    titleInput.style.fontFamily =
+        "Pretendard, sans-serif";
+
+    titleInput.style.fontSize =
+        "18px";
 
 
-            titleInput.type =
-                "text";
+    const contentInput =
+        document.createElement("textarea");
+
+    contentInput.value =
+        diary.content;
+
+    contentInput.style.width =
+        "100%";
+
+    contentInput.style.boxSizing =
+        "border-box";
+
+    contentInput.style.height =
+        "400px";
+
+    contentInput.style.padding =
+        "16px";
+
+    contentInput.style.fontFamily =
+        "Pretendard, sans-serif";
+
+    contentInput.style.fontSize =
+        "15px";
+
+    contentInput.style.lineHeight =
+        "1.9";
+
+    contentInput.style.resize =
+        "vertical";
 
 
-            titleInput.value =
-                diary.title;
+    // =========================
+// 이미지 수정
+// =========================
+
+let editImages =
+    Array.isArray(diary.imageDataUrls)
+        ? diary.imageDataUrls.map((imageData) => {
+
+            // 기존 일기 이미지
+            if (typeof imageData === "string") {
+
+                return {
+                    url: imageData,
+                    caption: ""
+                };
+
+            }
+
+            // 새로 저장된 이미지
+            return {
+                url: imageData.url || "",
+                caption: imageData.caption || ""
+            };
+
+        })
+        : [];
 
 
-            titleInput.style.width =
-                "100%";
+const imageSection =
+    document.createElement("div");
+
+imageSection.style.marginTop =
+    "20px";
+
+imageSection.style.marginBottom =
+    "10px";
 
 
-            titleInput.style.boxSizing =
-                "border-box";
+const imageTitle =
+    document.createElement("p");
+
+imageTitle.textContent =
+    "첨부 이미지";
+
+imageTitle.style.fontWeight =
+    "bold";
+
+imageTitle.style.margin =
+    "0 0 10px 0";
 
 
-            titleInput.style.padding =
+const imageList =
+    document.createElement("div");
+
+imageList.style.display =
+    "flex";
+
+imageList.style.flexDirection =
+    "column";
+
+imageList.style.gap =
+    "12px";
+
+
+const imageInput =
+    document.createElement("input");
+
+imageInput.type =
+    "file";
+
+imageInput.accept =
+    "image/*";
+
+imageInput.multiple =
+    true;
+
+imageInput.style.display =
+    "none";
+
+
+const addImageButton =
+    document.createElement("button");
+
+addImageButton.type =
+    "button";
+
+addImageButton.textContent =
+    "이미지 추가";
+
+addImageButton.className =
+    "save-button";
+
+addImageButton.style.display =
+    "inline-block";
+
+addImageButton.style.margin =
+    "0 0 15px 0";
+
+
+addImageButton.addEventListener(
+    "click",
+    () => {
+
+        imageInput.click();
+
+    }
+);
+
+
+imageInput.addEventListener(
+    "change",
+    async () => {
+
+        const files =
+            Array.from(
+                imageInput.files || []
+            );
+
+
+        for (const file of files) {
+
+            if (
+                !file.type.startsWith(
+                    "image/"
+                )
+            ) {
+                continue;
+            }
+
+
+            const dataUrl =
+                await new Promise(
+                    (resolve, reject) => {
+
+                        const reader =
+                            new FileReader();
+
+                        reader.onload =
+                            () => {
+                                resolve(
+                                    reader.result
+                                );
+                            };
+
+                        reader.onerror =
+                            reject;
+
+                        reader.readAsDataURL(
+                            file
+                        );
+
+                    }
+                );
+
+
+            editImages.push({
+
+                url:
+                    dataUrl,
+
+                caption:
+                    ""
+
+            });
+
+        }
+
+
+        imageInput.value = "";
+
+        renderEditImages();
+
+    }
+);
+
+
+function renderEditImages() {
+
+    imageList.innerHTML = "";
+
+
+    if (editImages.length === 0) {
+
+        const emptyText =
+            document.createElement("p");
+
+        emptyText.textContent =
+            "첨부된 이미지가 없습니다.";
+
+        emptyText.style.margin =
+            "0 0 12px 0";
+
+        emptyText.style.color =
+            "#8a7567";
+
+        emptyText.style.fontSize =
+            "13px";
+
+        imageList.appendChild(
+            emptyText
+        );
+
+        return;
+    }
+
+
+    editImages.forEach(
+        (imageData, index) => {
+
+            const imageItem =
+                document.createElement("div");
+
+            imageItem.style.display =
+                "flex";
+
+            imageItem.style.alignItems =
+                "flex-start";
+
+            imageItem.style.gap =
                 "10px";
 
+            imageItem.style.padding =
+                "10px";
 
-            titleInput.style.marginBottom =
-                "15px";
-
-
-            titleInput.style.fontFamily =
-                "Pretendard, sans-serif";
-
-
-            titleInput.style.fontSize =
-                "18px";
-
-
-            const contentInput =
-                document.createElement("textarea");
-
-
-            contentInput.value =
-                diary.content;
-
-
-            contentInput.style.width =
-                "100%";
-
-
-            contentInput.style.boxSizing =
+            imageItem.style.boxSizing =
                 "border-box";
 
+            imageItem.style.border =
+                "1px solid rgba(98, 80, 68, 0.2)";
 
-            contentInput.style.height =
-                "400px";
+            imageItem.style.borderRadius =
+                "8px";
+
+            imageItem.style.background =
+                "rgba(255, 250, 243, 0.5)";
 
 
-            contentInput.style.padding =
-                "16px";
+            /* =========================
+               이미지 미리보기
+            ========================= */
+
+            const img =
+                document.createElement("img");
+
+            img.src =
+                imageData.url;
+
+            img.style.width =
+                "100px";
+
+            img.style.height =
+                "100px";
+
+            img.style.objectFit =
+                "cover";
+
+            img.style.borderRadius =
+                "6px";
+
+            img.style.display =
+                "block";
 
 
+            /* =========================
+               오른쪽 영역
+            ========================= */
 
-            contentInput.style.fontFamily =
+            const infoArea =
+                document.createElement("div");
+
+            infoArea.style.flex =
+                "1";
+
+            infoArea.style.minWidth =
+                "0";
+
+
+            /* =========================
+               캡션 입력
+            ========================= */
+
+            const captionInput =
+                document.createElement("input");
+
+            captionInput.type =
+                "text";
+
+            captionInput.placeholder =
+                "이미지 캡션을 입력해주세요.";
+
+            captionInput.value =
+                imageData.caption || "";
+
+            captionInput.style.width =
+                "100%";
+
+            captionInput.style.boxSizing =
+                "border-box";
+
+            captionInput.style.padding =
+                "8px 10px";
+
+            captionInput.style.border =
+                "1px solid rgba(98, 80, 68, 0.35)";
+
+            captionInput.style.borderRadius =
+                "6px";
+
+            captionInput.style.background =
+                "#fffdf7";
+
+            captionInput.style.color =
+                "#625044";
+
+            captionInput.style.fontFamily =
                 "Pretendard, sans-serif";
 
-
-            contentInput.style.fontSize =
-                "15px";
-
-            contentInput.style.lineHeight =
-                "1.9";
-
-            contentInput.style.resize =
-                "vertical";
+            captionInput.style.fontSize =
+                "13px";
 
 
-            const saveButton =
-                document.createElement("button");
+            captionInput.addEventListener(
+                "input",
+                () => {
 
-
-            saveButton.textContent =
-                "저장";
-
-
-            saveButton.className =
-                "save-button";
-
-
-            saveButton.style.display =
-                "inline-block";
-
-
-            saveButton.style.margin =
-                "15px 5px 0 0";
-
-
-            const cancelButton =
-                document.createElement("button");
-
-
-            cancelButton.textContent =
-                "취소";
-
-
-            cancelButton.className =
-                "save-button";
-
-
-            cancelButton.style.display =
-                "inline-block";
-
-
-            cancelButton.style.margin =
-                "15px 0 0 0";
-
-
-            post.appendChild(
-                date
-            );
-
-
-            post.appendChild(
-                titleInput
-            );
-
-
-            post.appendChild(
-                contentInput
-            );
-
-
-            post.appendChild(
-                saveButton
-            );
-
-
-            post.appendChild(
-                cancelButton
-            );
-
-
-            saveButton.addEventListener(
-                "click",
-                async () => {
-
-                    const newTitle =
-                        titleInput.value.trim();
-
-
-                    const newContent =
-                        contentInput.value.trim();
-
-
-                    if (
-                        !newTitle ||
-                        !newContent
-                    ) {
-
-                        alert(
-                            "제목과 내용을 모두 입력해주세요."
-                        );
-
-                        return;
-
-                    }
-
-
-                    try {
-
-                        await updateDoc(
-
-                            doc(
-                                db,
-                                "diaries",
-                                diary.id
-                            ),
-
-                            {
-
-                                title:
-                                    newTitle,
-
-                                content:
-                                    newContent
-
-                            }
-
-                        );
-
-
-                        await loadDiaries();
-
-
-                    } catch (error) {
-
-                        console.error(error);
-
-                        alert(
-                            "수정하는 중 문제가 생겼어요."
-                        );
-
-                    }
+                    editImages[index].caption =
+                        captionInput.value;
 
                 }
             );
 
 
-            cancelButton.addEventListener(
+            infoArea.appendChild(
+                captionInput
+            );
+
+
+            /* =========================
+               버튼 영역
+            ========================= */
+
+            const buttonArea =
+                document.createElement("div");
+
+            buttonArea.style.display =
+                "flex";
+
+            buttonArea.style.flexDirection =
+                "column";
+
+            buttonArea.style.gap =
+                "5px";
+
+
+            /* 위로 */
+
+            const upButton =
+                document.createElement("button");
+
+            upButton.type =
+                "button";
+
+            upButton.textContent =
+                "↑";
+
+            upButton.className =
+                "save-button";
+
+            upButton.disabled =
+                index === 0;
+
+
+            upButton.addEventListener(
                 "click",
                 () => {
 
-                    showDiaries(
-                        getFilteredDiaries(),
-                        currentFilter
-                    );
+                    if (index === 0) {
+                        return;
+                    }
+
+
+                    const temp =
+                        editImages[index - 1];
+
+                    editImages[index - 1] =
+                        editImages[index];
+
+                    editImages[index] =
+                        temp;
+
+
+                    renderEditImages();
 
                 }
             );
 
+
+            /* 아래로 */
+
+            const downButton =
+                document.createElement("button");
+
+            downButton.type =
+                "button";
+
+            downButton.textContent =
+                "↓";
+
+            downButton.className =
+                "save-button";
+
+            downButton.disabled =
+                index ===
+                editImages.length - 1;
+
+
+            downButton.addEventListener(
+                "click",
+                () => {
+
+                    if (
+                        index ===
+                        editImages.length - 1
+                    ) {
+                        return;
+                    }
+
+
+                    const temp =
+                        editImages[index + 1];
+
+                    editImages[index + 1] =
+                        editImages[index];
+
+                    editImages[index] =
+                        temp;
+
+
+                    renderEditImages();
+
+                }
+            );
+
+
+            /* 삭제 */
+
+            const deleteImageButton =
+                document.createElement("button");
+
+            deleteImageButton.type =
+                "button";
+
+            deleteImageButton.textContent =
+                "삭제";
+
+            deleteImageButton.className =
+                "save-button";
+
+
+            deleteImageButton.addEventListener(
+                "click",
+                () => {
+
+                    editImages.splice(
+                        index,
+                        1
+                    );
+
+                    renderEditImages();
+
+                }
+            );
+
+
+            buttonArea.appendChild(
+                upButton
+            );
+
+            buttonArea.appendChild(
+                downButton
+            );
+
+            buttonArea.appendChild(
+                deleteImageButton
+            );
+
+
+            imageItem.appendChild(
+                img
+            );
+
+            imageItem.appendChild(
+                infoArea
+            );
+
+            imageItem.appendChild(
+                buttonArea
+            );
+
+
+            imageList.appendChild(
+                imageItem
+            );
+
         }
+    );
+}
+
+
+imageSection.appendChild(
+    imageTitle
+);
+
+imageSection.appendChild(
+    imageInput
+);
+
+imageSection.appendChild(
+    addImageButton
+);
+
+imageSection.appendChild(
+    imageList
+);
+
+
+// 처음 이미지 표시
+renderEditImages();
+
+    // =========================
+    // 저장 / 취소 버튼
+    // =========================
+
+    const saveButton =
+        document.createElement("button");
+
+    saveButton.textContent =
+        "저장";
+
+    saveButton.className =
+        "save-button";
+
+    saveButton.style.display =
+        "inline-block";
+
+    saveButton.style.margin =
+        "15px 5px 0 0";
+
+
+    const cancelButton =
+        document.createElement("button");
+
+    cancelButton.textContent =
+        "취소";
+
+    cancelButton.className =
+        "save-button";
+
+    cancelButton.style.display =
+        "inline-block";
+
+    cancelButton.style.margin =
+        "15px 0 0 0";
+
+
+    post.appendChild(
+        date
+    );
+
+    post.appendChild(
+        titleInput
+    );
+
+    post.appendChild(
+        contentInput
+    );
+
+    post.appendChild(
+        imageSection
+    );
+
+    post.appendChild(
+        saveButton
+    );
+
+    post.appendChild(
+        cancelButton
+    );
+
+
+    // =========================
+    // 저장
+    // =========================
+
+    saveButton.addEventListener(
+        "click",
+        async () => {
+
+            const newTitle =
+                titleInput.value.trim();
+
+            const newContent =
+                contentInput.value.trim();
+
+
+            if (
+                !newTitle ||
+                !newContent
+            ) {
+
+                alert(
+                    "제목과 내용을 모두 입력해주세요."
+                );
+
+                return;
+            }
+
+
+            try {
+
+                await updateDoc(
+
+                    doc(
+                        db,
+                        "diaries",
+                        diary.id
+                    ),
+
+                    {
+
+                        title:
+                            newTitle,
+
+                        content:
+                            newContent,
+
+                        imageDataUrls:
+                            editImages
+
+                    }
+
+                );
+
+
+                await loadDiaries();
+
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert(
+                    "수정하는 중 문제가 생겼어요."
+                );
+
+            }
+
+        }
+    );
+
+
+    // =========================
+    // 취소
+    // =========================
+
+    cancelButton.addEventListener(
+        "click",
+        () => {
+
+            showDiaries(
+                getFilteredDiaries(),
+                currentFilter
+            );
+
+        }
+    );
+
+}
 
 
         // =========================
