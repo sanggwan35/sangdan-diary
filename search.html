@@ -106,6 +106,54 @@
             margin-bottom: 35px;
         }
 
+
+        .search-type {
+    width: 105px;
+    flex-shrink: 0;
+
+    padding: 12px 32px 12px 13px;
+
+    border: 1px solid #625044;
+    border-radius: 8px;
+
+    background-color: #f7f2e0;
+    color: #625044;
+
+    font-family: "Pretendard", "Noto Sans KR", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    outline: none;
+    cursor: pointer;
+
+    appearance: none;
+
+    background-image:
+        linear-gradient(45deg, transparent 50%, #625044 50%),
+        linear-gradient(135deg, #625044 50%, transparent 50%);
+    background-position:
+        calc(100% - 15px) 50%,
+        calc(100% - 10px) 50%;
+    background-size:
+        5px 5px,
+        5px 5px;
+    background-repeat: no-repeat;
+
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.search-type:hover {
+    background-color: #f0e8ce;
+}
+
+.search-type:focus {
+    border-color: #625044;
+    background-color: #fffdf7;
+}
+
+
         .search-input {
             flex: 1;
 
@@ -113,8 +161,8 @@
 
             padding: 13px 15px;
 
-            border: 1px solid #999;
-            border-radius: 0;
+            border: 1px solid #625044;
+            border-radius: 8px;
 
             background: #fff;
 
@@ -127,26 +175,31 @@
         }
 
         .search-input:focus {
-            border-color: #3d3542;
+            border-color: #625044;
         }
 
         .search-button {
-            padding: 13px 20px;
+    padding: 13px 20px;
 
-            border: 2px solid #3d3542;
+    border: 1px solid #625044;
+    border-radius: 8px;
 
-            background: #3d3542;
-            color: #fffaf3;
+    background: #625044;
+    color: #fffaf3;
 
-            font-family: monospace;
+    font-family: monospace;
 
-            cursor: pointer;
-        }
+    cursor: pointer;
 
-        .search-button:hover {
-            background: #fffaf3;
-            color: #3d3542;
-        }
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.search-button:hover {
+    background: #f7f2e0;
+    color: #625044;
+}
 
 
         /* ==================================================
@@ -245,6 +298,10 @@
                 flex-direction: column;
             }
 
+            .search-type {
+                width: 100%;
+            }
+
             .search-button {
                 width: 100%;
             }
@@ -307,23 +364,33 @@
 
         <div class="search-box">
 
-            <input
-                type="text"
-                id="search-input"
-                class="search-input"
-                placeholder="제목, 내용, 작성자를 검색해주세요."
-                autocomplete="off"
-            >
+    <select
+        id="search-type"
+        class="search-type"
+    >
+        <option value="all">전체</option>
+        <option value="title">제목</option>
+        <option value="content">내용</option>
+        <option value="author">작성자</option>
+    </select>
 
-            <button
-                id="search-button"
-                class="search-button"
-                type="button"
-            >
-                검색
-            </button>
+    <input
+        type="text"
+        id="search-input"
+        class="search-input"
+        placeholder="제목, 내용, 작성자를 검색해주세요."
+        autocomplete="off"
+    >
 
-        </div>
+    <button
+        id="search-button"
+        class="search-button"
+        type="button"
+    >
+        검색
+    </button>
+
+</div>
 
 
         <p
@@ -412,6 +479,10 @@ const db =
 /* ==================================================
    ELEMENTS
 ================================================== */
+
+const searchType =
+    document.getElementById("search-type");
+
 
 const searchInput =
     document.getElementById("search-input");
@@ -533,6 +604,9 @@ function searchDiaries() {
             .trim()
             .toLowerCase();
 
+    const type =
+        searchType.value;
+
 
     if (!keyword) {
 
@@ -573,6 +647,22 @@ function searchDiaries() {
                     ).toLowerCase();
 
 
+                if (type === "title") {
+                    return title.includes(keyword);
+                }
+
+
+                if (type === "content") {
+                    return content.includes(keyword);
+                }
+
+
+                if (type === "author") {
+                    return author.includes(keyword);
+                }
+
+
+                // 전체 검색
                 return (
                     title.includes(keyword) ||
                     content.includes(keyword) ||
@@ -583,8 +673,16 @@ function searchDiaries() {
         );
 
 
+    const typeNames = {
+        all: "전체",
+        title: "제목",
+        content: "내용",
+        author: "작성자"
+    };
+
+
     searchInfo.textContent =
-        `"${searchInput.value.trim()}" 검색 결과 ${results.length}개`;
+        `"${searchInput.value.trim()}" · ${typeNames[type]} 검색 결과 ${results.length}개`;
 
 
     renderResults(results);
@@ -655,24 +753,17 @@ function renderResults(results) {
 
             item.innerHTML = `
 
-                <a href="diary.html">
-
-                    <p class="result-title">
-                        ${title}
-                    </p>
-
-                    <p class="result-meta">
-                        ${date}
-                        ·
-                        ${author}
-                    </p>
-
-                    <p class="result-content">
-                        ${content}
-                    </p>
-
+                <a href="diary.html?diaryId=${diary.id}&date=${date}">
+                  <p class="result-title">
+                     ${title}
+                  </p>
+                  <p class="result-meta">
+                     ${date} · ${author}
+                  </p>
+                  <p class="result-content">
+                     ${content}
+                  </p>
                 </a>
-
             `;
 
 
