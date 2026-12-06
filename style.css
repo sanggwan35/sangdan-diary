@@ -5531,9 +5531,9 @@ font-size: 16px !important;
    모바일
 ----------------------------------------------- */
 
-@media (max-width: 768px) and (pointer: coarse) {
+@media (max-width: 1080px) and (pointer: coarse) {
 
-    @media (max-width: 768px) and (pointer: coarse) {
+    @media (max-width: 1080px) and (pointer: coarse) {
 
     /* HOME 모바일에서도 다른 페이지와 같은 일반 탭 디자인 */
     .home-page .site-header nav.site-nav-primary {
@@ -5614,6 +5614,8 @@ font-size: 16px !important;
     .home-page .home-notebook-wrapper {
         width: calc(100% - 30px);
         max-width: none;
+
+        margin-top: 25px;
 
         padding: 20px;
     }
@@ -6277,7 +6279,7 @@ height: 250px;
    PC HOME 디자인에는 영향 없음
 ================================================== */
 
-@media (max-width: 768px) and (pointer: coarse) {
+@media (max-width: 1080px) and (pointer: coarse) {
 
     /* HOME의 PC 전용 탭 디자인을 모바일에서 제거 */
     .home-page .site-header nav.site-nav-primary {
