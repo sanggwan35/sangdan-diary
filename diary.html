@@ -936,6 +936,9 @@ if (
             captionText.style.lineHeight =
                 "1.6";
 
+            captionText.style.whiteSpace =
+                "pre-wrap";
+
             captionText.style.textAlign =
                 "center";
 
@@ -2511,43 +2514,49 @@ function renderEditImages() {
             ========================= */
 
             const captionInput =
-                document.createElement("input");
+    document.createElement("textarea");
 
-            captionInput.type =
-                "text";
+captionInput.placeholder =
+    "이미지 캡션을 입력해주세요.";
 
-            captionInput.placeholder =
-                "이미지 캡션을 입력해주세요.";
+captionInput.value =
+    imageData.caption || "";
 
-            captionInput.value =
-                imageData.caption || "";
+captionInput.rows =
+    3;
 
-            captionInput.style.width =
-                "100%";
+captionInput.style.width =
+    "100%";
 
-            captionInput.style.boxSizing =
-                "border-box";
+captionInput.style.boxSizing =
+    "border-box";
 
-            captionInput.style.padding =
-                "8px 10px";
+captionInput.style.padding =
+    "8px 10px";
 
-            captionInput.style.border =
-                "1px solid rgba(98, 80, 68, 0.35)";
+captionInput.style.border =
+    "1px solid rgba(98, 80, 68, 0.35)";
 
-            captionInput.style.borderRadius =
-                "6px";
+captionInput.style.borderRadius =
+    "6px";
 
-            captionInput.style.background =
-                "#fffdf7";
+captionInput.style.background =
+    "#fffdf7";
 
-            captionInput.style.color =
-                "#625044";
+captionInput.style.color =
+    "#625044";
 
-            captionInput.style.fontFamily =
-                "Pretendard, sans-serif";
+captionInput.style.fontFamily =
+    "Pretendard, sans-serif";
 
-            captionInput.style.fontSize =
-                "13px";
+captionInput.style.fontSize =
+    "13px";
+
+captionInput.style.lineHeight =
+    "1.6";
+
+captionInput.style.resize =
+    "vertical";
 
 
             captionInput.addEventListener(
