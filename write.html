@@ -44,11 +44,19 @@
     <label for="diaryImages">사진</label>
 
     <input
-        type="file"
-        id="diaryImages"
-        accept="image/*"
-        multiple
-    >
+    type="file"
+    id="diaryImages"
+    accept="image/*"
+    multiple
+    class="diary-image-input"
+>
+
+<label
+    for="diaryImages"
+    class="diary-image-select-button"
+>
+    📷 사진 추가
+</label>
 
     <div id="imagePreview"></div>
 
@@ -297,16 +305,13 @@ diaryImages.addEventListener("change", () => {
         return;
     }
 
-
-    /* 기존 사진 + 새로 선택한 사진 */
-
-    const combinedFiles =
-        [...selectedImageFiles, ...newFiles];
-
-
     /* 최대 3장 */
 
-    if (combinedFiles.length > 3) {
+    if (
+        selectedImageFiles.length +
+        newFiles.length >
+        3
+    ) {
 
         alert(
             "사진은 최대 3장까지 올릴 수 있어요."
@@ -315,15 +320,25 @@ diaryImages.addEventListener("change", () => {
         return;
     }
 
+    /* 사진 + 캡션을 한 묶음으로 저장 */
 
-    selectedImageFiles =
-        combinedFiles;
+    newFiles.forEach((file) => {
 
+        selectedImageFiles.push({
+
+            file:
+                file,
+
+            caption:
+                ""
+
+        });
+
+    });
 
     /* 파일 input 초기화 */
 
     diaryImages.value = "";
-
 
     renderImagePreview();
 
@@ -340,7 +355,7 @@ function renderImagePreview() {
 
 
     selectedImageFiles.forEach(
-        (file, index) => {
+        (imageData, index) => {
 
             const item =
                 document.createElement("div");
@@ -348,11 +363,141 @@ function renderImagePreview() {
             item.className =
                 "preview-item";
 
+            item.draggable =
+                true;
+
             item.style.marginBottom =
                 "15px";
 
+            item.style.padding =
+                "10px";
 
-            /* 사진 */
+            item.style.boxSizing =
+                "border-box";
+
+            item.style.border =
+                "1px solid rgba(98, 80, 68, 0.2)";
+
+            item.style.borderRadius =
+                "8px";
+
+            item.style.background =
+                "rgba(255, 250, 243, 0.5)";
+
+            item.style.cursor =
+                "grab";
+
+
+            /* =========================
+               드래그 시작
+            ========================= */
+
+            item.addEventListener(
+                "dragstart",
+                (event) => {
+
+                    event.dataTransfer.effectAllowed =
+                        "move";
+
+                    event.dataTransfer.setData(
+                        "text/plain",
+                        String(index)
+                    );
+
+                    item.style.opacity =
+                        "0.5";
+
+                }
+            );
+
+
+            /* =========================
+               드래그 종료
+            ========================= */
+
+            item.addEventListener(
+                "dragend",
+                () => {
+
+                    item.style.opacity =
+                        "1";
+
+                    item.style.cursor =
+                        "grab";
+
+                }
+            );
+
+
+            /* =========================
+               다른 사진 위로 드래그
+            ========================= */
+
+            item.addEventListener(
+                "dragover",
+                (event) => {
+
+                    event.preventDefault();
+
+                    event.dataTransfer.dropEffect =
+                        "move";
+
+                }
+            );
+
+
+            /* =========================
+               사진 놓기
+            ========================= */
+
+            item.addEventListener(
+                "drop",
+                (event) => {
+
+                    event.preventDefault();
+
+                    const fromIndex =
+                        Number(
+                            event.dataTransfer.getData(
+                                "text/plain"
+                            )
+                        );
+
+                    const toIndex =
+                        index;
+
+
+                    if (
+                        fromIndex ===
+                        toIndex
+                    ) {
+                        return;
+                    }
+
+
+                    const movedImage =
+                        selectedImageFiles.splice(
+                            fromIndex,
+                            1
+                        )[0];
+
+
+                    selectedImageFiles.splice(
+                        toIndex,
+                        0,
+                        movedImage
+                    );
+
+
+                    renderImagePreview();
+
+                }
+            );
+
+
+            /* =========================
+               사진
+            ========================= */
 
             const img =
                 document.createElement("img");
@@ -362,78 +507,112 @@ function renderImagePreview() {
                 new FileReader();
 
 
-            reader.onload = (event) => {
+            reader.onload =
+                (event) => {
 
-                img.src =
-                    event.target.result;
+                    img.src =
+                        event.target.result;
 
-            };
-
-
-            reader.readAsDataURL(file);
+                };
 
 
-        /* 캡션 입력 */
-
-const captionInput =
-    document.createElement("textarea");
-
-captionInput.placeholder =
-    "이 사진의 캡션을 입력해주세요.";
-
-captionInput.className =
-    "image-caption-input";
-
-captionInput.rows =
-    2;
-
-captionInput.style.height =
-    "60px";
-
-captionInput.style.minHeight =
-    "60px";
-
-captionInput.style.display =
-    "block";
-
-captionInput.style.width =
-    "100%";
-
-captionInput.style.boxSizing =
-    "border-box";
-
-captionInput.style.marginTop =
-    "8px";
-
-captionInput.style.padding =
-    "8px 10px";
-
-captionInput.style.border =
-    "1px solid rgba(98, 80, 68, 0.35)";
-
-captionInput.style.borderRadius =
-    "6px";
-
-captionInput.style.background =
-    "#fffdf7";
-
-captionInput.style.color =
-    "#625044";
-
-captionInput.style.fontFamily =
-    "Pretendard, sans-serif";
-
-captionInput.style.fontSize =
-    "13px";
-
-captionInput.style.lineHeight =
-    "1.6";
-
-captionInput.style.resize =
-    "vertical";
+            reader.readAsDataURL(
+                imageData.file
+            );
 
 
-            /* 삭제 버튼 */
+            img.style.width =
+                "100%";
+
+            img.style.maxWidth =
+                "500px";
+
+            img.style.display =
+                "block";
+
+            img.style.borderRadius =
+                "8px";
+
+
+            /* =========================
+               캡션
+            ========================= */
+
+            const captionInput =
+                document.createElement("textarea");
+
+            captionInput.placeholder =
+                "이 사진의 캡션을 입력해주세요.";
+
+            captionInput.className =
+                "image-caption-input";
+
+            captionInput.value =
+                imageData.caption || "";
+
+            captionInput.rows =
+                2;
+
+            captionInput.style.height =
+                "55px";
+
+            captionInput.style.minHeight =
+                "55px";
+
+            captionInput.style.display =
+                "block";
+
+            captionInput.style.width =
+                "100%";
+
+            captionInput.style.boxSizing =
+                "border-box";
+
+            captionInput.style.marginTop =
+                "8px";
+
+            captionInput.style.padding =
+                "8px 10px";
+
+            captionInput.style.border =
+                "1px solid rgba(98, 80, 68, 0.35)";
+
+            captionInput.style.borderRadius =
+                "6px";
+
+            captionInput.style.background =
+                "#fffdf7";
+
+            captionInput.style.color =
+                "#625044";
+
+            captionInput.style.fontFamily =
+                "Pretendard, sans-serif";
+
+            captionInput.style.fontSize =
+                "13px";
+
+            captionInput.style.lineHeight =
+                "1.6";
+
+            captionInput.style.resize =
+                "vertical";
+
+
+            captionInput.addEventListener(
+                "input",
+                () => {
+
+                    imageData.caption =
+                        captionInput.value;
+
+                }
+            );
+
+
+            /* =========================
+               삭제 버튼
+            ========================= */
 
             const deleteButton =
                 document.createElement("button");
@@ -445,7 +624,7 @@ captionInput.style.resize =
                 "사진 삭제";
 
             deleteButton.className =
-                "save-button";
+                "diary-image-delete-button";
 
             deleteButton.style.marginTop =
                 "6px";
@@ -466,7 +645,9 @@ captionInput.style.resize =
             );
 
 
-            item.appendChild(img);
+            item.appendChild(
+                img
+            );
 
             item.appendChild(
                 captionInput
@@ -476,7 +657,10 @@ captionInput.style.resize =
                 deleteButton
             );
 
-            imagePreview.appendChild(item);
+
+            imagePreview.appendChild(
+                item
+            );
 
         }
     );
@@ -688,42 +872,27 @@ function compressImage(file) {
    사진 압축
 ========================= */
 
-const imageFiles =
-    selectedImageFiles;
-
 const imageDataUrls = [];
 
-const previewItems =
-    Array.from(
-        imagePreview.querySelectorAll(
-            ".preview-item"
-        )
-    );
 
-
-for (let i = 0; i < imageFiles.length; i++) {
+for (
+    let i = 0;
+    i < selectedImageFiles.length;
+    i++
+) {
 
     status.textContent =
-        `사진 처리 중이에요... (${i + 1}/${imageFiles.length})`;
+        `사진 처리 중이에요... (${i + 1}/${selectedImageFiles.length})`;
+
+
+    const imageData =
+        selectedImageFiles[i];
 
 
     const compressedImage =
         await compressImage(
-            imageFiles[i]
+            imageData.file
         );
-
-
-    const captionInput =
-        previewItems[i]
-            ?.querySelector(
-                ".image-caption-input"
-            );
-
-
-    const caption =
-        captionInput
-            ? captionInput.value.trim()
-            : "";
 
 
     imageDataUrls.push({
@@ -732,7 +901,7 @@ for (let i = 0; i < imageFiles.length; i++) {
             compressedImage,
 
         caption:
-            caption
+            imageData.caption || ""
 
     });
 

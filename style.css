@@ -6286,3 +6286,86 @@ height: 250px;
         padding: 20px;
     }
 }
+
+/* ==================================================
+   일기쓰기 - 사진 버튼
+================================================== */
+
+.diary-image-input {
+    display: none;
+}
+
+.diary-image-select-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 125px;
+    box-sizing: border-box;
+
+    padding: 8px 10px;
+
+    background: #f7f2e0;
+    color: #625044;
+
+    border: 1px solid #625044;
+    border-radius: 8px;
+
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease,
+        transform 0.1s ease;
+}
+
+.diary-image-select-button:hover {
+    background: #625044;
+    color: #fffaf3;
+}
+
+.diary-image-select-button:active {
+    transform: translateY(1px);
+}
+
+
+/* 사진 삭제 */
+
+.diary-image-delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: fit-content;
+
+    margin-top: 6px;
+    padding: 6px 11px;
+
+    box-sizing: border-box;
+
+    background: transparent;
+    color: #8a7567;
+
+    border: 1px solid rgba(98, 80, 68, 0.3);
+    border-radius: 6px;
+
+    font-family: "Pretendard", "Noto Sans KR", sans-serif;
+    font-size: 12px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.diary-image-delete-button:hover {
+    background: #f7f2e0;
+    color: #625044;
+    border-color: #625044;
+}
