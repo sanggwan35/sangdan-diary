@@ -1739,16 +1739,272 @@ button.appendChild(diaryDots);
 
 
         box.appendChild(
-            author
+    author
+);
+
+box.appendChild(
+    diaryTitle
+);
+
+
+/* =========================
+   날씨 + 기분
+========================= */
+
+if (
+    diary.weather ||
+    diary.mood
+) {
+
+    const diaryInfo =
+        document.createElement("div");
+
+    diaryInfo.style.display =
+        "flex";
+
+    diaryInfo.style.alignItems =
+        "center";
+
+    diaryInfo.style.flexWrap =
+        "wrap";
+
+    diaryInfo.style.gap =
+        "5px";
+
+    diaryInfo.style.margin =
+        "4px 0 10px";
+
+
+    if (diary.weather) {
+
+        const weather =
+            document.createElement("span");
+
+        weather.textContent =
+            diary.weather;
+
+        weather.style.display =
+            "inline-block";
+
+        weather.style.padding =
+            "4px 8px";
+
+        weather.style.background =
+            "#f7f2e0";
+
+        weather.style.color =
+            "#625044";
+
+        weather.style.border =
+            "1px solid rgba(98, 80, 68, 0.2)";
+
+        weather.style.borderRadius =
+            "7px";
+
+        weather.style.fontSize =
+            "12px";
+
+        diaryInfo.appendChild(
+            weather
         );
 
-        box.appendChild(
-            diaryTitle
+    }
+
+
+    if (diary.mood) {
+
+        const mood =
+            document.createElement("span");
+
+        mood.textContent =
+            diary.mood;
+
+        mood.style.display =
+            "inline-block";
+
+        mood.style.padding =
+            "4px 8px";
+
+        mood.style.background =
+            "#f7f2e0";
+
+        mood.style.color =
+            "#625044";
+
+        mood.style.border =
+            "1px solid rgba(98, 80, 68, 0.2)";
+
+        mood.style.borderRadius =
+            "7px";
+
+        mood.style.fontSize =
+            "12px";
+
+        diaryInfo.appendChild(
+            mood
         );
 
-        box.appendChild(
-            content
-        );
+    }
+
+
+    box.appendChild(
+        diaryInfo
+    );
+
+}
+
+
+/* =========================
+   내용
+========================= */
+
+box.appendChild(
+    content
+);
+
+
+/* =========================
+   첨부 이미지
+========================= */
+
+if (
+    diary.imageDataUrls &&
+    diary.imageDataUrls.length > 0
+) {
+
+    const imageArea =
+        document.createElement("div");
+
+    imageArea.style.display =
+        "flex";
+
+    imageArea.style.flexDirection =
+        "column";
+
+    imageArea.style.alignItems =
+        "center";
+
+    imageArea.style.gap =
+        "15px";
+
+    imageArea.style.marginTop =
+        "15px";
+
+
+    diary.imageDataUrls.forEach(
+        (imageData) => {
+
+            /* 예전 이미지 / 새 이미지 형식 모두 대응 */
+
+            const imageUrl =
+                typeof imageData === "string"
+                    ? imageData
+                    : imageData.url;
+
+            const caption =
+                typeof imageData === "string"
+                    ? ""
+                    : (imageData.caption || "");
+
+
+            if (!imageUrl) {
+                return;
+            }
+
+
+            /* 이미지 + 캡션 묶음 */
+
+            const imageBox =
+                document.createElement("div");
+
+            imageBox.style.width =
+                "100%";
+
+            imageBox.style.maxWidth =
+                "300px";
+
+            imageBox.style.textAlign =
+                "center";
+
+
+            /* 이미지 */
+
+            const img =
+                document.createElement("img");
+
+            img.src =
+                imageUrl;
+
+            img.style.display =
+                "block";
+
+            img.style.width =
+                "100%";
+
+            img.style.height =
+                "auto";
+
+            img.style.borderRadius =
+                "8px";
+
+            img.style.objectFit =
+                "contain";
+
+
+            imageBox.appendChild(
+                img
+            );
+
+
+            /* 캡션 */
+
+            if (caption) {
+
+                const captionText =
+                    document.createElement("p");
+
+                captionText.textContent =
+                    caption;
+
+                captionText.style.margin =
+                    "8px 0 0 0";
+
+                captionText.style.color =
+                    "#625044";
+
+                captionText.style.fontSize =
+                    "12px";
+
+                captionText.style.lineHeight =
+                    "1.6";
+
+                captionText.style.whiteSpace =
+                    "pre-wrap";
+
+                captionText.style.textAlign =
+                    "center";
+
+
+                imageBox.appendChild(
+                    captionText
+                );
+
+            }
+
+
+            imageArea.appendChild(
+                imageBox
+            );
+
+        }
+    );
+
+
+    box.appendChild(
+        imageArea
+    );
+
+}
 
 
         /* =========================
