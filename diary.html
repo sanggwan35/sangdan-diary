@@ -830,6 +830,93 @@ const dateStart =
             post.appendChild(date);
 
 
+            /* 날씨 */
+
+if (diary.weather) {
+
+    const weather =
+        document.createElement("span");
+
+    weather.textContent =
+        diary.weather;
+
+    weather.style.display =
+        "inline-block";
+
+    weather.style.marginTop =
+        "4px";
+
+    weather.style.marginBottom =
+        "10px";
+
+    weather.style.padding =
+        "4px 9px";
+
+    weather.style.background =
+        "#f7f2e0";
+
+    weather.style.color =
+        "#625044";
+
+    weather.style.border =
+        "1px solid rgba(98, 80, 68, 0.25)";
+
+    weather.style.borderRadius =
+        "8px";
+
+    weather.style.fontSize =
+        "12px";
+
+    post.appendChild(weather);
+
+}
+
+
+/* 기분 */
+
+if (diary.mood) {
+
+    const mood =
+        document.createElement("span");
+
+    mood.textContent =
+        diary.mood;
+
+    mood.style.display =
+        "inline-block";
+
+    mood.style.marginTop =
+        "4px";
+
+    mood.style.marginBottom =
+        "10px";
+
+    mood.style.marginLeft =
+        "5px";
+
+    mood.style.padding =
+        "4px 9px";
+
+    mood.style.background =
+        "#f7f2e0";
+
+    mood.style.color =
+        "#625044";
+
+    mood.style.border =
+        "1px solid rgba(98, 80, 68, 0.25)";
+
+    mood.style.borderRadius =
+        "8px";
+
+    mood.style.fontSize =
+        "12px";
+
+    post.appendChild(mood);
+
+}
+
+
             // 작성자
             const author =
                 document.createElement("h3");
@@ -2172,6 +2259,361 @@ function editDiary(
     date.textContent =
         diary.date;
 
+    /* =========================
+   날씨 수정
+========================= */
+
+let selectedWeather =
+    diary.weather || "";
+
+
+const weatherArea =
+    document.createElement("div");
+
+weatherArea.style.position =
+    "relative";
+
+weatherArea.style.margin =
+    "8px 0 15px 0";
+
+
+const weatherButton =
+    document.createElement("button");
+
+weatherButton.type =
+    "button";
+
+weatherButton.textContent =
+    selectedWeather || "📅 날씨";
+
+weatherButton.style.display =
+    "inline-flex";
+
+weatherButton.style.alignItems =
+    "center";
+
+weatherButton.style.justifyContent =
+    "center";
+
+weatherButton.style.padding =
+    "8px 12px";
+
+weatherButton.style.background =
+    "#f7f2e0";
+
+weatherButton.style.color =
+    "#625044";
+
+weatherButton.style.border =
+    "1px solid #625044";
+
+weatherButton.style.borderRadius =
+    "8px";
+
+weatherButton.style.fontFamily =
+    "monospace";
+
+weatherButton.style.fontSize =
+    "13px";
+
+weatherButton.style.cursor =
+    "pointer";
+
+
+const weatherOptions =
+    document.createElement("div");
+
+weatherOptions.style.display =
+    "none";
+
+weatherOptions.style.marginTop =
+    "8px";
+
+weatherOptions.style.gap =
+    "6px";
+
+weatherOptions.style.flexWrap =
+    "wrap";
+
+
+const weatherList = [
+    "☀️ 맑음",
+    "☁️ 흐림",
+    "🌧️ 비",
+    "❄️ 눈",
+    "🌫️ 안개"
+];
+
+
+weatherList.forEach((weather) => {
+
+    const button =
+        document.createElement("button");
+
+    button.type =
+        "button";
+
+    button.textContent =
+        weather;
+
+    button.style.padding =
+        "7px 10px";
+
+    button.style.background =
+        "#fffdf7";
+
+    button.style.color =
+        "#625044";
+
+    button.style.border =
+        "1px solid rgba(98, 80, 68, 0.35)";
+
+    button.style.borderRadius =
+        "7px";
+
+    button.style.fontFamily =
+        '"Pretendard", "Noto Sans KR", sans-serif';
+
+    button.style.fontSize =
+        "12px";
+
+    button.style.cursor =
+        "pointer";
+
+
+    button.addEventListener(
+        "click",
+        () => {
+
+            selectedWeather =
+                weather;
+
+            weatherButton.textContent =
+                weather;
+
+            weatherOptions.style.display =
+                "none";
+
+        }
+    );
+
+
+    weatherOptions.appendChild(
+        button
+    );
+
+});
+
+
+weatherButton.addEventListener(
+    "click",
+    () => {
+
+        if (
+            weatherOptions.style.display ===
+            "flex"
+        ) {
+
+            weatherOptions.style.display =
+                "none";
+
+        } else {
+
+            weatherOptions.style.display =
+                "flex";
+
+        }
+
+    }
+);
+
+
+weatherArea.appendChild(
+    weatherButton
+);
+
+weatherArea.appendChild(
+    weatherOptions
+);
+
+
+/* =========================
+   기분 수정
+========================= */
+
+let selectedMood =
+    diary.mood || "";
+
+
+const moodArea =
+    document.createElement("div");
+
+moodArea.style.position =
+    "relative";
+
+moodArea.style.margin =
+    "8px 0 15px 0";
+
+
+const moodButton =
+    document.createElement("button");
+
+moodButton.type =
+    "button";
+
+moodButton.textContent =
+    selectedMood || "😊 기분";
+
+moodButton.style.display =
+    "inline-flex";
+
+moodButton.style.alignItems =
+    "center";
+
+moodButton.style.justifyContent =
+    "center";
+
+moodButton.style.padding =
+    "8px 12px";
+
+moodButton.style.background =
+    "#f7f2e0";
+
+moodButton.style.color =
+    "#625044";
+
+moodButton.style.border =
+    "1px solid #625044";
+
+moodButton.style.borderRadius =
+    "8px";
+
+moodButton.style.fontFamily =
+    "monospace";
+
+moodButton.style.fontSize =
+    "13px";
+
+moodButton.style.cursor =
+    "pointer";
+
+
+const moodOptions =
+    document.createElement("div");
+
+moodOptions.style.display =
+    "none";
+
+moodOptions.style.marginTop =
+    "8px";
+
+moodOptions.style.gap =
+    "6px";
+
+moodOptions.style.flexWrap =
+    "wrap";
+
+
+const moodList = [
+    "😆 매우 좋음",
+    "😊 좋음",
+    "🙂 보통",
+    "😐 그냥 그럼",
+    "😔 우울함",
+    "😡 화남"
+];
+
+
+moodList.forEach((mood) => {
+
+    const button =
+        document.createElement("button");
+
+    button.type =
+        "button";
+
+    button.textContent =
+        mood;
+
+    button.style.padding =
+        "7px 10px";
+
+    button.style.background =
+        "#fffdf7";
+
+    button.style.color =
+        "#625044";
+
+    button.style.border =
+        "1px solid rgba(98, 80, 68, 0.35)";
+
+    button.style.borderRadius =
+        "7px";
+
+    button.style.fontFamily =
+        '"Pretendard", "Noto Sans KR", sans-serif';
+
+    button.style.fontSize =
+        "12px";
+
+    button.style.cursor =
+        "pointer";
+
+
+    button.addEventListener(
+        "click",
+        () => {
+
+            selectedMood =
+                mood;
+
+            moodButton.textContent =
+                mood;
+
+            moodOptions.style.display =
+                "none";
+
+        }
+    );
+
+
+    moodOptions.appendChild(
+        button
+    );
+
+});
+
+
+moodButton.addEventListener(
+    "click",
+    () => {
+
+        if (
+            moodOptions.style.display ===
+            "flex"
+        ) {
+
+            moodOptions.style.display =
+                "none";
+
+        } else {
+
+            moodOptions.style.display =
+                "flex";
+
+        }
+
+    }
+);
+
+
+moodArea.appendChild(
+    moodButton
+);
+
+moodArea.appendChild(
+    moodOptions
+);
 
     const titleInput =
         document.createElement("input");
@@ -2807,6 +3249,10 @@ renderEditImages();
         date
     );
 
+    post.appendChild(weatherArea);
+
+    post.appendChild(moodArea);
+
     post.appendChild(
         titleInput
     );
@@ -2875,7 +3321,13 @@ renderEditImages();
                             newContent,
 
                         imageDataUrls:
-                            editImages
+                            editImages,
+
+                        weather:
+                            selectedWeather,
+
+                        mood:
+                            selectedMood
 
                     }
 

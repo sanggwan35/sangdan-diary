@@ -28,6 +28,88 @@
         id="diaryDate"
     >
 
+    <div class="diary-weather-area">
+
+    <button
+        type="button"
+        id="weatherButton"
+        class="diary-weather-button"
+    >
+        📅 날씨
+    </button>
+
+    <div
+        id="weatherOptions"
+        class="diary-weather-options"
+    >
+
+        <button type="button" data-weather="☀️ 맑음">
+            ☀️ 맑음
+        </button>
+
+        <button type="button" data-weather="☁️ 흐림">
+            ☁️ 흐림
+        </button>
+
+        <button type="button" data-weather="🌧️ 비">
+            🌧️ 비
+        </button>
+
+        <button type="button" data-weather="❄️ 눈">
+            ❄️ 눈
+        </button>
+
+        <button type="button" data-weather="🌫️ 안개">
+            🌫️ 안개
+        </button>
+
+    </div>
+
+</div>
+
+<div class="diary-mood-area">
+
+    <button
+        type="button"
+        id="moodButton"
+        class="diary-mood-button"
+    >
+        😊 기분
+    </button>
+
+    <div
+        id="moodOptions"
+        class="diary-mood-options"
+    >
+
+        <button type="button" data-mood="😆 매우 좋음">
+            😆 매우 좋음
+        </button>
+
+        <button type="button" data-mood="😊 좋음">
+            😊 좋음
+        </button>
+
+        <button type="button" data-mood="🙂 보통">
+            🙂 보통
+        </button>
+
+        <button type="button" data-mood="😐 그냥 그럼">
+            😐 그냥 그럼
+        </button>
+
+        <button type="button" data-mood="😔 우울함">
+            😔 우울함
+        </button>
+
+        <button type="button" data-mood="😡 화남">
+            😡 화남
+        </button>
+
+    </div>
+
+</div>
+
     <label for="diaryTitle">제목</label>
     <input
         type="text"
@@ -138,6 +220,123 @@ const imagePreview =
 
 const saveBtn =
     document.getElementById("saveBtn");
+
+const weatherButton =
+    document.getElementById("weatherButton");
+
+const weatherOptions =
+    document.getElementById("weatherOptions");
+
+let selectedWeather = "";
+
+const moodButton =
+    document.getElementById("moodButton");
+
+const moodOptions =
+    document.getElementById("moodOptions");
+
+let selectedMood = "";
+
+
+/* =========================
+   날씨 선택
+========================= */
+
+weatherButton.addEventListener(
+    "click",
+    () => {
+
+        if (
+            weatherOptions.style.display ===
+            "flex"
+        ) {
+
+            weatherOptions.style.display =
+                "none";
+
+        } else {
+
+            weatherOptions.style.display =
+                "flex";
+
+        }
+
+    }
+);
+
+
+weatherOptions
+    .querySelectorAll("button")
+    .forEach((button) => {
+
+        button.addEventListener(
+            "click",
+            () => {
+
+                selectedWeather =
+                    button.dataset.weather;
+
+                weatherButton.textContent =
+                    selectedWeather;
+
+                weatherOptions.style.display =
+                    "none";
+
+            }
+        );
+
+    });
+
+
+/* =========================
+   기분 선택
+========================= */
+
+moodButton.addEventListener(
+    "click",
+    () => {
+
+        if (
+            moodOptions.style.display ===
+            "flex"
+        ) {
+
+            moodOptions.style.display =
+                "none";
+
+        } else {
+
+            moodOptions.style.display =
+                "flex";
+
+        }
+
+    }
+);
+
+
+moodOptions
+    .querySelectorAll("button")
+    .forEach((button) => {
+
+        button.addEventListener(
+            "click",
+            () => {
+
+                selectedMood =
+                    button.dataset.mood;
+
+                moodButton.textContent =
+                    selectedMood;
+
+                moodOptions.style.display =
+                    "none";
+
+            }
+        );
+
+    });
+
 
 const cancelBtn =
     document.getElementById("cancelBtn");
@@ -928,6 +1127,10 @@ await addDoc(
         content: content,
 
         imageDataUrls: imageDataUrls,
+
+        weather: selectedWeather,
+
+        mood: selectedMood,
 
         pointReward: diaryPoint,
 

@@ -6369,3 +6369,151 @@ height: 250px;
     color: #625044;
     border-color: #625044;
 }
+
+/* ==================================================
+   일기쓰기 - 날씨 선택
+================================================== */
+
+.diary-weather-area {
+    position: relative;
+    margin: 8px 0 15px 0;
+}
+
+
+.diary-weather-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px 12px;
+
+    background: #f7f2e0;
+    color: #625044;
+
+    border: 1px solid #625044;
+    border-radius: 8px;
+
+    font-family: monospace;
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+
+.diary-weather-button:hover {
+    background: #625044;
+    color: #fffaf3;
+}
+
+
+.diary-weather-options {
+    display: none;
+
+    margin-top: 8px;
+
+    gap: 6px;
+
+    flex-wrap: wrap;
+}
+
+
+.diary-weather-options button {
+    padding: 7px 10px;
+
+    background: #fffdf7;
+    color: #625044;
+
+    border: 1px solid rgba(98, 80, 68, 0.35);
+    border-radius: 7px;
+
+    font-family: "Pretendard", "Noto Sans KR", sans-serif;
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+
+.diary-weather-options button:hover {
+    background: #f7f2e0;
+    border-color: #625044;
+}
+
+/* ==================================================
+   일기쓰기 - 기분 선택
+================================================== */
+
+.diary-mood-area {
+    position: relative;
+    margin: 8px 0 15px 0;
+}
+
+
+.diary-mood-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px 12px;
+
+    background: #f7f2e0;
+    color: #625044;
+
+    border: 1px solid #625044;
+    border-radius: 8px;
+
+    font-family: monospace;
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+
+.diary-mood-button:hover {
+    background: #625044;
+    color: #fffaf3;
+}
+
+
+.diary-mood-options {
+    display: none;
+
+    margin-top: 8px;
+
+    gap: 6px;
+
+    flex-wrap: wrap;
+}
+
+
+.diary-mood-options button {
+    padding: 7px 10px;
+
+    background: #fffdf7;
+    color: #625044;
+
+    border: 1px solid rgba(98, 80, 68, 0.35);
+    border-radius: 7px;
+
+    font-family:
+        "Pretendard",
+        "Noto Sans KR",
+        sans-serif;
+
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+
+.diary-mood-options button:hover {
+    background: #f7f2e0;
+    border-color: #625044;
+}
