@@ -391,6 +391,63 @@
     pointer-events: none;
 }
 
+/* ==================================================
+   기간 일정 - 형광펜 표시
+================================================== */
+
+.calendar-anniversary-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+
+    top: 58px;
+
+    height: 11px;
+
+    background: rgba(246, 214, 112, 0.62);
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+
+/* 일정 시작 */
+
+.calendar-anniversary-line.start {
+    left: 8px;
+
+    border-radius:
+        7px 0 0 7px;
+}
+
+
+/* 일정 종료 */
+
+.calendar-anniversary-line.end {
+    right: 8px;
+
+    border-radius:
+        0 7px 7px 0;
+}
+
+
+/* 하루짜리 일정 */
+
+.calendar-anniversary-line.single {
+    left: 8px;
+    right: 8px;
+
+    border-radius: 7px;
+}
+
+
+/* 여러 일정이 겹칠 때 */
+
+.calendar-anniversary-line + .calendar-anniversary-line {
+    top: 73px;
+}
+
 
 .anniversary-edit-modal {
     position: fixed;
@@ -775,6 +832,69 @@
 
         }
 
+    /* ==================================================
+   기념일 - 형광펜 색상 선택
+================================================== */
+
+.anniversary-color-area {
+    margin-top: 10px;
+}
+
+.anniversary-color-label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #625044;
+
+    font-family:
+        "Pretendard",
+        "Noto Sans KR",
+        sans-serif;
+
+    font-size: 12px;
+}
+
+.anniversary-color-options {
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    flex-wrap: wrap;
+}
+
+.anniversary-color-button {
+    width: 27px;
+    height: 27px;
+
+    padding: 0;
+
+    border: 2px solid transparent;
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+        transform 0.1s ease,
+        border-color 0.15s ease;
+}
+
+.anniversary-color-button:hover {
+    transform: scale(1.08);
+}
+
+.anniversary-color-button.selected {
+    border-color: #625044;
+
+    box-shadow:
+        0 0 0 2px #fffdf7;
+}
+
+
     </style>
 
 </head>
@@ -863,20 +983,83 @@
 >
     <input
         type="date"
-        id="anniversary-date"
+        id="anniversary-start-date"
+    >
+
+    <input
+        type="date"
+        id="anniversary-end-date"
     >
 
     <input
         type="text"
         id="anniversary-name"
-        placeholder="기념일 이름"
+        placeholder="일정 이름"
     >
 
     <input
         type="text"
         id="anniversary-icon"
-        placeholder="아이콘 (예: 💌)"
+        placeholder="아이콘 (예: 🎄)"
     >
+
+    <div class="anniversary-color-area">
+
+    <span class="anniversary-color-label">
+        형광펜 색
+    </span>
+
+    <div
+        id="anniversary-color-options"
+        class="anniversary-color-options"
+    >
+
+        <button
+            type="button"
+            class="anniversary-color-button selected"
+            data-color="#f6d670"
+            style="background:#f6d670;"
+        ></button>
+
+        <button
+            type="button"
+            class="anniversary-color-button"
+            data-color="#f3a6b8"
+            style="background:#f3a6b8;"
+        ></button>
+
+        <button
+            type="button"
+            class="anniversary-color-button"
+            data-color="#9ed8e8"
+            style="background:#9ed8e8;"
+        ></button>
+
+        <button
+            type="button"
+            class="anniversary-color-button"
+            data-color="#b8d98a"
+            style="background:#b8d98a;"
+        ></button>
+
+        <button
+            type="button"
+            class="anniversary-color-button"
+            data-color="#c6b0df"
+            style="background:#c6b0df;"
+        ></button>
+
+        <button
+            type="button"
+            class="anniversary-color-button"
+            data-color="#f2b36f"
+            style="background:#f2b36f;"
+        ></button>
+
+    </div>
+
+</div>
+
 
     <button
         id="save-anniversary-button"
@@ -1048,13 +1231,145 @@ const saveAnniversaryButton =
         "save-anniversary-button"
     );
 
+let selectedEditAnniversaryColor =
+    "#f6d670";
+
+
+document
+    .querySelectorAll(
+        "#edit-anniversary-color-options .anniversary-color-button"
+    )
+    .forEach(
+        (button) => {
+
+            button.addEventListener(
+                "click",
+                () => {
+
+                    selectedEditAnniversaryColor =
+                        button.dataset.color;
+
+
+                    document
+                        .querySelectorAll(
+                            "#edit-anniversary-color-options .anniversary-color-button"
+                        )
+                        .forEach(
+                            (item) => {
+
+                                item.classList.remove(
+                                    "selected"
+                                );
+
+                            }
+                        );
+
+
+                    button.classList.add(
+                        "selected"
+                    );
+
+                }
+            );
+
+        }
+    );
+
+
+let selectedAnniversaryColor =
+    "#f6d670";
+
+
+function updateAnniversaryColorSelection() {
+
+    document
+        .querySelectorAll(
+            "#anniversary-color-options .anniversary-color-button"
+        )
+        .forEach(
+            (button) => {
+
+                const isSelected =
+                    button.dataset.color ===
+                    selectedAnniversaryColor;
+
+
+                if (isSelected) {
+
+                    button.style.border =
+                        "2px solid #625044";
+
+                    button.style.boxShadow =
+                        "0 0 0 2px #fffdf7";
+
+                    button.style.transform =
+                        "scale(1.08)";
+
+                } else {
+
+                    button.style.border =
+                        "2px solid transparent";
+
+                    button.style.boxShadow =
+                        "none";
+
+                    button.style.transform =
+                        "scale(1)";
+
+                }
+
+            }
+        );
+
+}
+
+
+/* 색상 버튼 클릭 */
+
+document
+    .querySelectorAll(
+        "#anniversary-color-options .anniversary-color-button"
+    )
+    .forEach(
+        (button) => {
+
+            button.addEventListener(
+                "click",
+                (event) => {
+
+                    event.preventDefault();
+                    event.stopPropagation();
+
+
+                    selectedAnniversaryColor =
+                        button.dataset.color;
+
+
+                    updateAnniversaryColorSelection();
+
+                }
+            );
+
+        }
+    );
+
+
+/* 처음에는 노란색 선택 */
+
+updateAnniversaryColorSelection();
+
 saveAnniversaryButton.addEventListener(
     "click",
     async () => {
 
-        const date =
+        const startDate =
             document.getElementById(
-                "anniversary-date"
+                "anniversary-start-date"
+            ).value;
+
+        const endDate =
+            document.getElementById(
+                "anniversary-end-date"
             ).value;
 
         const name =
@@ -1067,15 +1382,34 @@ saveAnniversaryButton.addEventListener(
                 "anniversary-icon"
             ).value.trim();
 
-        if (!date || !name) {
+
+        if (
+            !startDate ||
+            !endDate ||
+            !name
+        ) {
 
             alert(
-                "날짜와 기념일 이름을 입력해주세요."
+                "시작일, 종료일, 일정 이름을 입력해주세요."
             );
 
             return;
 
         }
+
+
+        if (
+            endDate < startDate
+        ) {
+
+            alert(
+                "종료일은 시작일보다 빠를 수 없어요."
+            );
+
+            return;
+
+        }
+
 
         try {
 
@@ -1085,18 +1419,45 @@ saveAnniversaryButton.addEventListener(
                     "anniversaries"
                 ),
                 {
-                    date: date,
-                    name: name,
-                    icon: icon || "💌"
+
+                    /* 기존 하루짜리 기념일과의 호환용 */
+
+                    date:
+                        startDate,
+
+                    /* 새로운 기간 */
+
+                    startDate:
+                        startDate,
+
+                    endDate:
+                        endDate,
+
+                    name:
+                        name,
+
+                    icon:
+                        icon || "💌",
+                    
+                    color:
+    selectedAnniversaryColor ||
+    "#f6d670"
+
                 }
             );
 
+
             alert(
-                "기념일이 추가되었습니다!"
+                "일정이 추가되었습니다!"
             );
 
+
             document.getElementById(
-                "anniversary-date"
+                "anniversary-start-date"
+            ).value = "";
+
+            document.getElementById(
+                "anniversary-end-date"
             ).value = "";
 
             document.getElementById(
@@ -1107,8 +1468,10 @@ saveAnniversaryButton.addEventListener(
                 "anniversary-icon"
             ).value = "";
 
+
             anniversaryForm.style.display =
                 "none";
+
 
             await loadAnniversaries();
 
@@ -1119,12 +1482,12 @@ saveAnniversaryButton.addEventListener(
         catch (error) {
 
             console.error(
-                "기념일 저장 실패:",
+                "일정 저장 실패:",
                 error
             );
 
             alert(
-                "기념일을 저장하지 못했습니다."
+                "일정을 저장하지 못했습니다."
             );
 
         }
@@ -1136,6 +1499,31 @@ saveAnniversaryButton.addEventListener(
 
         let selectedButton = null;
 
+
+/* =========================
+   해당 날짜에 일정이 있는지 확인
+========================= */
+
+function isAnniversaryOnDate(
+    anniversary,
+    dateString
+) {
+
+    const startDate =
+        anniversary.startDate ||
+        anniversary.date;
+
+    const endDate =
+        anniversary.endDate ||
+        anniversary.date;
+
+
+    return (
+        dateString >= startDate &&
+        dateString <= endDate
+    );
+
+}
 
 
 async function loadAnniversaries() {
@@ -1462,33 +1850,110 @@ async function loadAnniversaries() {
 
             
 
-            const dayAnniversaries =
+const dayAnniversaries =
     allAnniversaries.filter(
         anniversary =>
-            anniversary.date === dateString
-    );
-
-if (dayAnniversaries.length > 0) {
-
-    const anniversaryMarker =
-        document.createElement("div");
-
-    anniversaryMarker.className =
-        "calendar-anniversary-marker";
-
-    anniversaryMarker.textContent =
-        dayAnniversaries
-            .map(
-                anniversary =>
-                    anniversary.icon || "💌"
+            isAnniversaryOnDate(
+                anniversary,
+                dateString
             )
-            .join(" ");
-
-    button.appendChild(
-        anniversaryMarker
     );
+    
+/* =========================
+   기간 일정 표시
+========================= */
 
-}
+dayAnniversaries.forEach(
+    (anniversary, anniversaryIndex) => {
+
+        const startDate =
+            anniversary.startDate ||
+            anniversary.date;
+
+        const endDate =
+            anniversary.endDate ||
+            anniversary.date;
+
+
+       const line =
+    document.createElement("div");
+
+line.className =
+    "calendar-anniversary-line";
+
+line.style.background =
+    anniversary.color ||
+    "#f6d670";
+
+line.style.top =
+    (58 + anniversaryIndex * 13) + "px";
+
+
+        /* 하루짜리 */
+
+        if (
+            startDate === endDate
+        ) {
+
+            line.classList.add(
+                "single"
+            );
+
+        }
+
+        /* 시작일 */
+
+        else if (
+            dateString === startDate
+        ) {
+
+            line.classList.add(
+                "start"
+            );
+
+        }
+
+        /* 종료일 */
+
+        else if (
+            dateString === endDate
+        ) {
+
+            line.classList.add(
+                "end"
+            );
+
+        }
+
+
+        button.appendChild(
+            line
+        );
+
+
+        /* 일정 아이콘은 시작 날짜에만 표시 */
+
+        if (
+            dateString === startDate
+        ) {
+
+            const anniversaryMarker =
+                document.createElement("div");
+
+            anniversaryMarker.className =
+                "calendar-anniversary-marker";
+
+            anniversaryMarker.textContent =
+                anniversary.icon || "💌";
+
+            button.appendChild(
+                anniversaryMarker
+            );
+
+        }
+
+    }
+);
 
 
             const myDiary =
@@ -2178,20 +2643,25 @@ editButton.addEventListener(
                 "anniversary-edit-modal"
             );
 
-        const editDateInput =
-            document.getElementById(
-                "edit-anniversary-date"
-            );
+        const editStartDateInput =
+    document.getElementById(
+        "edit-anniversary-start-date"
+    );
 
-        const editNameInput =
-            document.getElementById(
-                "edit-anniversary-name"
-            );
+const editEndDateInput =
+    document.getElementById(
+        "edit-anniversary-end-date"
+    );
 
-        const editIconInput =
-            document.getElementById(
-                "edit-anniversary-icon"
-            );
+const editNameInput =
+    document.getElementById(
+        "edit-anniversary-name"
+    );
+
+const editIconInput =
+    document.getElementById(
+        "edit-anniversary-icon"
+    );
 
         const saveEditAnniversaryButton =
             document.getElementById(
@@ -2206,14 +2676,40 @@ editButton.addEventListener(
 
         /* 기존 내용 넣기 */
 
-        editDateInput.value =
-            anniversary.date;
+        editStartDateInput.value =
+    anniversary.startDate ||
+    anniversary.date;
+
+editEndDateInput.value =
+    anniversary.endDate ||
+    anniversary.date;
 
         editNameInput.value =
             anniversary.name;
 
         editIconInput.value =
             anniversary.icon || "💌";
+
+    selectedEditAnniversaryColor =
+    anniversary.color ||
+    "#f6d670";
+
+
+document
+    .querySelectorAll(
+        "#edit-anniversary-color-options .anniversary-color-button"
+    )
+    .forEach(
+        (button) => {
+
+            button.classList.toggle(
+                "selected",
+                button.dataset.color ===
+                    selectedEditAnniversaryColor
+            );
+
+        }
+    );
 
 
         /* 팝업 열기 */
@@ -2250,25 +2746,50 @@ editButton.addEventListener(
         /* 저장 버튼 */
 
         saveEditAnniversaryButton.onclick =
-            async () => {
+    async () => {
 
-                const newDate =
-                    editDateInput.value;
+        const newStartDate =
+            document.getElementById(
+                "edit-anniversary-start-date"
+            ).value;
 
-                const newName =
-                    editNameInput.value.trim();
+        const newEndDate =
+            document.getElementById(
+                "edit-anniversary-end-date"
+            ).value;
 
-                const newIcon =
-                    editIconInput.value.trim();
+        const newName =
+            document.getElementById(
+                "edit-anniversary-name"
+            ).value.trim();
+
+        const newIcon =
+            document.getElementById(
+                "edit-anniversary-icon"
+            ).value.trim();
 
 
-                if (
-                    !newDate ||
+                        if (
+                    !newStartDate ||
+                    !newEndDate ||
                     !newName
                 ) {
 
                     alert(
                         "날짜와 기념일 이름은 반드시 입력해주세요."
+                    );
+
+                    return;
+
+                }
+
+
+                if (
+                    newEndDate < newStartDate
+                ) {
+
+                    alert(
+                        "종료일은 시작일보다 빠를 수 없어요."
                     );
 
                     return;
@@ -2293,10 +2814,24 @@ editButton.addEventListener(
                             "anniversaries"
                         ),
                         {
-                            date: newDate,
-                            name: newName,
-                            icon: newIcon || "💌"
-                        }
+    date: newStartDate,
+
+    startDate:
+        newStartDate,
+
+    endDate:
+        newEndDate,
+
+    name:
+        newName,
+
+    icon:
+        newIcon || "💌",
+
+    color:
+    selectedEditAnniversaryColor ||
+    "#f6d670"
+}
                     );
 
 
@@ -2314,12 +2849,15 @@ editButton.addEventListener(
                     /* 수정된 날짜의 기념일 다시 표시 */
 
                     showAnniversariesForDate(
-                        newDate,
-                        allAnniversaries.filter(
-                            item =>
-                                item.date === newDate
-                        )
-                    );
+    newStartDate,
+    allAnniversaries.filter(
+        item =>
+            isAnniversaryOnDate(
+                item,
+                newStartDate
+            )
+    )
+);
 
 
                     /* 달력 다시 그리기 */
@@ -2505,13 +3043,20 @@ if (
         </div>
 
         <label>
-            날짜
-            <input
-                type="date"
-                id="edit-anniversary-date"
-            >
-        </label>
+    시작일
+    <input
+        type="date"
+        id="edit-anniversary-start-date"
+    >
+</label>
 
+<label>
+    종료일
+    <input
+        type="date"
+        id="edit-anniversary-end-date"
+    >
+</label>
         <label>
             이름
             <input
@@ -2529,6 +3074,63 @@ if (
                 placeholder="예: 🎄"
             >
         </label>
+
+        <div class="anniversary-color-area">
+
+    <span class="anniversary-color-label">
+        형광펜 색
+    </span>
+
+    <div
+        id="edit-anniversary-color-options"
+        class="anniversary-color-options"
+    >
+
+        <button
+            type="button"
+            class="anniversary-color-button"
+            data-color="#f6d670"
+            style="background:#f6d670;"
+        ></button>
+
+        <button
+            type="button"
+            class="anniversary-color-button"
+            data-color="#f3a6b8"
+            style="background:#f3a6b8;"
+        ></button>
+
+        <button
+            type="button"
+            class="anniversary-color-button"
+            data-color="#9ed8e8"
+            style="background:#9ed8e8;"
+        ></button>
+
+        <button
+            type="button"
+            class="anniversary-color-button"
+            data-color="#b8d98a"
+            style="background:#b8d98a;"
+        ></button>
+
+        <button
+            type="button"
+            class="anniversary-color-button"
+            data-color="#c6b0df"
+            style="background:#c6b0df;"
+        ></button>
+
+        <button
+            type="button"
+            class="anniversary-color-button"
+            data-color="#f2b36f"
+            style="background:#f2b36f;"
+        ></button>
+
+    </div>
+
+</div>
 
         <div class="anniversary-edit-buttons">
 
